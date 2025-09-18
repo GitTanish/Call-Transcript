@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Call Transcript Analyzer</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #f4f4f9; color: #333; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 20px; }
+        h1, h2 { color: #1a1a1a; }
+        textarea { width: 100%; min-height: 150px; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; margin-bottom: 15px; box-sizing: border-box; }
+        button { background-color: #007aff; color: white; padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        button:hover { background-color: #005bb5; }
+        .result { background-color: #fff; padding: 20px; border-radius: 8px; margin-top: 20px; border: 1px solid #e1e1e1; }
+        .result p { margin: 10px 0; }
+        .result b { color: #1a1a1a; }
+        .notification { background-color: #e7f4e8; color: #2d6b2f; padding: 10px; border-radius: 8px; margin-top: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+    <h1>Call Transcript Analyzer</h1>
+    <p>Paste a customer call transcript below and click "Analyze" to get a summary and sentiment analysis.</p>
+
+    <form method="post">
+        <textarea name="transcript" placeholder="Paste transcript here...">{{ transcript }}</textarea>
+        <br>
+        <button type="submit">Analyze Transcript</button>
+    </form>
+
+    {% if summary and sentiment %}
+    <div class="result">
+        <h2>Analysis Results</h2>
+<div>
+    <b>Original Transcript:</b>
+    <pre style="background-color: #f9f9f9; border: 1px solid #ddd; padding: 10px; border-radius: 5px; white-space: pre-wrap; word-wrap: break-word;">{{ transcript }}</pre>
+</div>
+        <p><b>Summary:</b><br>{{ summary }}</p>
+        <p><b>Sentiment:</b><br>{{ sentiment }}</p>
+    </div>
+    {% endif %}
+    
+    {% if file_saved %}
+    <div class="notification">
+        <p>✅ Analysis saved to <code>call_analysis.csv</code></p>
+    </div>
+    {% endif %}
+
+</body>
+</html>
